@@ -1,0 +1,382 @@
+[
+ {
+  "id": "j-01",
+  "grade": 1,
+  "subject": "social",
+  "unit": "japan-geography",
+  "type": "choice4",
+  "difficulty": 1,
+  "question": "日本の国土面積は、およそ何万km²？",
+  "choices": [
+   "約18万km²",
+   "約38万km²",
+   "約58万km²",
+   "約78万km²"
+  ],
+  "answer": 1,
+  "explanation": "日本の面積は約38万km²です。",
+  "source": "ai-generated",
+  "reviewed": false
+ },
+ {
+  "id": "j-02",
+  "grade": 1,
+  "subject": "social",
+  "unit": "japan-geography",
+  "type": "choice4",
+  "difficulty": 1,
+  "question": "日本の北端にあたる島はどれ？",
+  "choices": [
+   "択捉島",
+   "沖ノ鳥島",
+   "南鳥島",
+   "与那国島"
+  ],
+  "answer": 0,
+  "explanation": "北端は北方領土の択捉島です。",
+  "source": "ai-generated",
+  "reviewed": false
+ },
+ {
+  "id": "j-03",
+  "grade": 1,
+  "subject": "social",
+  "unit": "japan-geography",
+  "type": "choice4",
+  "difficulty": 1,
+  "question": "日本の南端にあたる島はどれ？",
+  "choices": [
+   "択捉島",
+   "沖ノ鳥島",
+   "与那国島",
+   "南鳥島"
+  ],
+  "answer": 1,
+  "explanation": "南端は東京都の沖ノ鳥島です。",
+  "source": "ai-generated",
+  "reviewed": false
+ },
+ {
+  "id": "j-04",
+  "grade": 1,
+  "subject": "social",
+  "unit": "japan-geography",
+  "type": "choice4",
+  "difficulty": 1,
+  "question": "日本の西端にあたる島はどれ？",
+  "choices": [
+   "沖ノ鳥島",
+   "択捉島",
+   "南鳥島",
+   "与那国島"
+  ],
+  "answer": 3,
+  "explanation": "西端は沖縄県の与那国島です。",
+  "source": "ai-generated",
+  "reviewed": false
+ },
+ {
+  "id": "j-05",
+  "grade": 1,
+  "subject": "social",
+  "unit": "japan-geography",
+  "type": "choice4",
+  "difficulty": 1,
+  "question": "領海は、ふつう海岸線から何海里までの範囲？",
+  "choices": [
+   "3海里",
+   "12海里",
+   "50海里",
+   "200海里"
+  ],
+  "answer": 1,
+  "explanation": "領海は12海里までで、その上空は領空です。",
+  "source": "ai-generated",
+  "reviewed": false
+ },
+ {
+  "id": "j-06",
+  "grade": 1,
+  "subject": "social",
+  "unit": "japan-geography",
+  "type": "choice4",
+  "difficulty": 1,
+  "question": "排他的経済水域は、海岸線から何海里までの範囲？",
+  "choices": [
+   "12海里",
+   "100海里",
+   "200海里",
+   "300海里"
+  ],
+  "answer": 2,
+  "explanation": "200海里以内の水産資源や鉱産資源は、沿岸国が管理できます。",
+  "source": "ai-generated",
+  "reviewed": false
+ },
+ {
+  "id": "j-07",
+  "grade": 1,
+  "subject": "social",
+  "unit": "japan-geography",
+  "type": "choice4",
+  "difficulty": 1,
+  "question": "日本の国土のうち、山地や丘陵地が占める割合は約何割？",
+  "choices": [
+   "約3割",
+   "約5割",
+   "約7割",
+   "約9割"
+  ],
+  "answer": 2,
+  "explanation": "日本は山がちで、平地は国土の約3割ほどです。",
+  "source": "ai-generated",
+  "reviewed": false
+ },
+ {
+  "id": "j-08",
+  "grade": 1,
+  "subject": "social",
+  "unit": "japan-geography",
+  "type": "choice4",
+  "difficulty": 1,
+  "question": "飛驒山脈・木曽山脈・赤石山脈をまとめて何という？",
+  "choices": [
+   "日本アルプス",
+   "奥羽山脈",
+   "中国山地",
+   "四国山地"
+  ],
+  "answer": 0,
+  "explanation": "中部地方にそびえる3つの山脈を日本アルプスといいます。",
+  "source": "ai-generated",
+  "reviewed": false
+ },
+ {
+  "id": "j-09",
+  "grade": 1,
+  "subject": "social",
+  "unit": "japan-geography",
+  "type": "choice4",
+  "difficulty": 1,
+  "question": "日本で最も長い川はどれ？",
+  "choices": [
+   "利根川",
+   "信濃川",
+   "石狩川",
+   "淀川"
+  ],
+  "answer": 1,
+  "explanation": "信濃川は長野県から新潟県へ流れる日本一長い川です。",
+  "source": "ai-generated",
+  "reviewed": false
+ },
+ {
+  "id": "j-10",
+  "grade": 1,
+  "subject": "social",
+  "unit": "japan-geography",
+  "type": "choice4",
+  "difficulty": 1,
+  "question": "日本で最も面積が大きい湖はどれ？",
+  "choices": [
+   "琵琶湖",
+   "霞ヶ浦",
+   "サロマ湖",
+   "浜名湖"
+  ],
+  "answer": 0,
+  "explanation": "琵琶湖は滋賀県にある日本最大の湖です。",
+  "source": "ai-generated",
+  "reviewed": false
+ },
+ {
+  "id": "j-11",
+  "grade": 1,
+  "subject": "social",
+  "unit": "japan-geography",
+  "type": "choice4",
+  "difficulty": 1,
+  "question": "日本で最も高い山はどれ？",
+  "choices": [
+   "北岳",
+   "槍ヶ岳",
+   "富士山",
+   "立山"
+  ],
+  "answer": 2,
+  "explanation": "富士山（3776m）が日本最高峰です。",
+  "source": "ai-generated",
+  "reviewed": false
+ },
+ {
+  "id": "j-12",
+  "grade": 1,
+  "subject": "social",
+  "unit": "japan-geography",
+  "type": "choice4",
+  "difficulty": 1,
+  "question": "日本で最も広い平野はどれ？",
+  "choices": [
+   "濃尾平野",
+   "関東平野",
+   "石狩平野",
+   "越後平野"
+  ],
+  "answer": 1,
+  "explanation": "関東平野は日本最大の平野で、首都圏が広がります。",
+  "source": "ai-generated",
+  "reviewed": false
+ },
+ {
+  "id": "j-13",
+  "grade": 1,
+  "subject": "social",
+  "unit": "japan-geography",
+  "type": "choice4",
+  "difficulty": 1,
+  "question": "冬に日本海側で雪が多く降る原因となる風はどれ？",
+  "choices": [
+   "北西の季節風",
+   "南東の季節風",
+   "偏西風",
+   "台風"
+  ],
+  "answer": 0,
+  "explanation": "冬の北西季節風が、日本海で水蒸気を含み、雪を降らせます。",
+  "source": "ai-generated",
+  "reviewed": false
+ },
+ {
+  "id": "j-14",
+  "grade": 1,
+  "subject": "social",
+  "unit": "japan-geography",
+  "type": "choice4",
+  "difficulty": 1,
+  "question": "三大都市圏の中心となる都市の組み合わせはどれ？",
+  "choices": [
+   "東京・大阪・名古屋",
+   "東京・横浜・福岡",
+   "大阪・京都・札幌",
+   "名古屋・福岡・仙台"
+  ],
+  "answer": 0,
+  "explanation": "東京・大阪・名古屋を中心とする都市圏に人口が集まっています。",
+  "source": "ai-generated",
+  "reviewed": false
+ },
+ {
+  "id": "j-15",
+  "grade": 1,
+  "subject": "social",
+  "unit": "japan-geography",
+  "type": "choice4",
+  "difficulty": 1,
+  "question": "日本の都道府県は全部でいくつ？",
+  "choices": [
+   "43",
+   "45",
+   "47",
+   "50"
+  ],
+  "answer": 2,
+  "explanation": "1都1道2府43県で、合計47あります。",
+  "source": "ai-generated",
+  "reviewed": false
+ },
+ {
+  "id": "j-16",
+  "grade": 1,
+  "subject": "social",
+  "unit": "japan-geography",
+  "type": "choice4",
+  "difficulty": 1,
+  "question": "面積が最も大きい都道府県はどれ？",
+  "choices": [
+   "岩手県",
+   "北海道",
+   "長野県",
+   "新潟県"
+  ],
+  "answer": 1,
+  "explanation": "北海道は、日本の面積の約5分の1を占めます。",
+  "source": "ai-generated",
+  "reviewed": false
+ },
+ {
+  "id": "j-17",
+  "grade": 1,
+  "subject": "social",
+  "unit": "japan-geography",
+  "type": "choice4",
+  "difficulty": 1,
+  "question": "面積が最も小さい都道府県はどれ？",
+  "choices": [
+   "大阪府",
+   "東京都",
+   "香川県",
+   "佐賀県"
+  ],
+  "answer": 2,
+  "explanation": "香川県が最小です。",
+  "source": "ai-generated",
+  "reviewed": false
+ },
+ {
+  "id": "j-18",
+  "grade": 1,
+  "subject": "social",
+  "unit": "japan-geography",
+  "type": "choice4",
+  "difficulty": 1,
+  "question": "子どもの数が減り、高齢者の割合が増える現象を何という？",
+  "choices": [
+   "少子高齢化",
+   "過密化",
+   "過疎化",
+   "都市化"
+  ],
+  "answer": 0,
+  "explanation": "日本では少子高齢化が進んでいます。",
+  "source": "ai-generated",
+  "reviewed": false
+ },
+ {
+  "id": "j-19",
+  "grade": 1,
+  "subject": "social",
+  "unit": "japan-geography",
+  "type": "choice4",
+  "difficulty": 1,
+  "question": "人口が減って、地域の生活を維持しにくくなる現象を何という？",
+  "choices": [
+   "過密",
+   "過疎",
+   "高齢化",
+   "国際化"
+  ],
+  "answer": 1,
+  "explanation": "山間部や離島などで過疎が問題になっています。",
+  "source": "ai-generated",
+  "reviewed": false
+ },
+ {
+  "id": "j-20",
+  "grade": 1,
+  "subject": "social",
+  "unit": "japan-geography",
+  "type": "choice4",
+  "difficulty": 1,
+  "question": "日本列島の太平洋側を北上する暖流はどれ？",
+  "choices": [
+   "千島海流（親潮）",
+   "リマン海流",
+   "日本海流（黒潮）",
+   "ペルー海流"
+  ],
+  "answer": 2,
+  "explanation": "日本海流（黒潮）は暖流で、太平洋側を北上します。",
+  "source": "ai-generated",
+  "reviewed": false
+ }
+]

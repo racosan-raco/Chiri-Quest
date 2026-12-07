@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>チリ・クエスト｜中1社会</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<style>
+:root{--ink:#161a3a;--deep:#232a5c;--parch:#f4e8c9;--gold:#f0b94a;--ok:#5fb89b;--ng:#d6455d;--mist:#9aa3d6;color-scheme:dark;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#3b3f86 0,var(--ink) 60%);background-color:var(--ink);color:var(--parch);font:500 16px/1.6 "Zen Maru Gothic",sans-serif}
+main{max-width:560px;margin:0 auto;padding:16px}
+h1,h2,.pix{font-family:"DotGothic16","Zen Maru Gothic",sans-serif;font-weight:400}
+h1{font-size:2.4rem;line-height:1.2;margin:.4em 0;color:var(--gold);letter-spacing:.04em}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{background:var(--gold);color:var(--ink);font-weight:700;padding:14px 22px;border-radius:10px;font-size:1.05rem}
+button:disabled{opacity:.5;cursor:default}
+.btn.sub{background:var(--deep);color:var(--parch);border:2px solid var(--mist)}
+.center{text-align:center}
+.bar{height:14px;background:#0c0e24;border-radius:7px;overflow:hidden;border:2px solid #0c0e24}
+.bar i{display:block;height:100%;transition:width .35s}
+.hp i{background:var(--ok)}.en i{background:var(--ng)}.tm i{background:var(--gold);transition:width .1s linear}
+.hud{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:.85rem}
+.stage{position:relative;display:flex;justify-content:space-around;align-items:flex-end;padding:18px 0 8px}
+.pc{display:inline-block}.pc svg{animation:bob 1s steps(2) infinite;filter:drop-shadow(0 6px 6px #0008)}.hud svg{vertical-align:middle}
+.pc.atk{animation:lunge .45s}.pc.hurt{animation:hurt .4s}
+@keyframes bob{50%{transform:translateY(-3px)}}@keyframes lunge{40%{transform:translateX(70px)}}@keyframes hurt{20%,60%{transform:translateX(-8px);filter:brightness(2.5)}40%,80%{transform:translateX(6px)}}
+.mon{font-size:92px;line-height:1;display:inline-block;filter:drop-shadow(0 8px 10px #0008)}
+.hit{animation:hit .4s}.shake{animation:shake .4s}
+@keyframes hit{20%{transform:translateX(-12px) scale(.92);filter:brightness(2.5)}60%{transform:translateX(10px)}}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.dmg{position:absolute;left:50%;top:10px;transform:translateX(-50%);font-family:"DotGothic16";font-size:2rem;color:var(--gold);text-shadow:0 2px #000;pointer-events:none}
+.q{background:var(--parch);color:var(--ink);border-radius:12px;padding:16px 18px;margin:10px 0;font-size:1.1rem;font-weight:700}
+.opts{display:grid;gap:10px}
+.opt{background:var(--deep);border:2px solid var(--mist);border-radius:10px;padding:13px 16px;text-align:left;font-size:1rem}
+.opt:hover:not(:disabled){border-color:var(--gold)}
+.opt.ok small{color:var(--ink)}
+.opt.ok{background:var(--ok);border-color:var(--ok);color:var(--ink)}
+.opt.ng{background:var(--ng);border-color:var(--ng)}
+.fb{background:#0c0e24;border-left:5px solid var(--gold);border-radius:8px;padding:12px 14px;margin-top:12px}
+.tag{display:inline-block;background:var(--deep);border-radius:20px;padding:2px 12px;font-size:.8rem;color:var(--mist)}
+.combo{color:var(--gold);min-height:1.6em}
+.list{background:#0c0e24;border-radius:10px;padding:10px 16px;text-align:left}
+.list li{margin:.4em 0}
+.opt small{color:var(--mist)}textarea{width:100%;height:90px;background:#0c0e24;color:var(--parch);border:2px solid var(--mist);border-radius:8px;padding:8px;font:12px monospace}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+/* ===== 問題データ（将来は別JSONファイルに分離する部分） ===== */
+const ONLY_REVIEWED=!new URLSearchParams(location.search).has("preview");
+const ICON={"world-geography":"🌏","japan-geography":"🗾","history-ancient":"🏺","history-medieval":"⚔️","history-early-modern":"🏯","history-edo-late":"🚢","history-modern":"🏛️"};
+let Q=[],UNITS=[],U=null,byId={};
+/* data/index.json を読み、単元ごとのJSONを取得する。将来は学年・教科の選択に対応（今は中1社会のみ表示） */
+async function loadData(){
+  const idx=await (await fetch("data/index.json")).json();
+  const units=idx.grades[0].subjects[0].units;
+  for(const u of units){
+    const arr=await (await fetch("data/"+u.file)).json();
+    const qs=arr.filter(q=>!ONLY_REVIEWED||q.reviewed).map(q=>({id:q.id,q:q.question,c:q.choices,a:q.answer,e:q.explanation,d:q.difficulty||1}));
+    const has=new Set(qs.map(q=>q.id));Q.push(...qs);
+    const stage=u.enemies.map(x=>({n:x.name,m:x.emoji,boss:x.boss,ids:x.pool.filter(i=>has.has(i))})).filter(x=>x.ids.length);
+    UNITS.push({id:u.id,name:u.name,lv:arr.some(q=>q.difficulty>1),names:u.enemies.map(x=>[x.name,x.emoji]),m:ICON[u.id]||"📘",stage,ids:[...new Set(stage.flatMap(x=>x.ids))]});
+  }
+  byId=Object.fromEntries(Q.map(x=>[x.id,x]));U=UNITS[0];
+}
+/* ===== ゲーム処理 ===== */
+const KEY="rpg:g1:social:wrong",TIME=15,$=s=>document.querySelector(s),app=$("#app");
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}};
+const save=v=>{try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}};
+let S,timer;
+const fmt=d=>d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(),PK="rpg:g1:social:save",DAY=864e5;
+let P=(()=>{let d={};try{d=JSON.parse(localStorage.getItem(PK))||{}}catch(e){}return Object.assign({prog:{},fail:{},sp:0,spd:"",spt:0,log:{},char:"hero",up:{},coins:0,hp:100,potion:0,fifty:0,streak:0,last:"",dq:0,dqday:"",seen:[]},d)})();
+const savP=()=>{try{localStorage.setItem(PK,JSON.stringify(P))}catch(e){}};
+const streakNow=()=>[fmt(new Date()),fmt(new Date(Date.now()-DAY))].includes(P.last)?P.streak:0;
+const dqNow=()=>P.dqday===fmt(new Date())?P.dq:0;
+function touchDay(){const t=fmt(new Date());if(P.last!==t){P.streak=P.last===fmt(new Date(Date.now()-DAY))?P.streak+1:1;P.last=t}if(P.dqday!==t){P.dqday=t;P.dq=0}}
+function reward(id){const rev=load().includes(id);let g=rev?8:P.seen.includes(id)?3:5;if(!P.seen.includes(id))P.seen.push(id);P.dq++;if(P.dq===5){g+=50;S.dq=true;addSP(20)}P.coins+=g;S.gain+=g;savP();return g}
+function itemBar(){return `<p class="center"><button class="btn sub" id="ip">💊×${P.potion}</button> <button class="btn sub" id="if">✂️×${P.fifty+(S.free||0)}</button></p>`}
+function bindItems(){
+  $("#ip").onclick=()=>{if(S.cur.done||P.potion<1||S.hp>=S.max)return;P.potion--;S.hp=Math.min(S.max,S.hp+40);savP();$("#hpn").textContent=S.hp;$("#hpb").style.width=S.hp/S.max*100+"%";$("#ip").textContent="💊×"+P.potion};
+  $("#if").onclick=()=>{const fr=S.free||0;if(S.cur.done||S.cur.fd||(P.fifty<1&&fr<1)||S.fifty<1)return;S.cur.fd=true;S.fifty--;if(fr>0)S.free--;else P.fifty--;savP();$("#if").textContent="✂️×"+(P.fifty+(S.free||0));shuffle([...document.querySelectorAll(".opt")].filter(b=>S.cur.order[+b.dataset.k]!==S.cur.q.a)).slice(0,2).forEach(b=>{b.disabled=true;b.style.opacity=.3})};
+}
+function home(){
+  clearInterval(timer);
+  const dq=Math.min(dqNow(),5),n=P.seen.filter(i=>byId[i]).length,w=load().length;
+  app.innerHTML=`<div class="center"><p class="tag">中学1年 社会</p>${ONLY_REVIEWED?"":'<p class="tag">⚠️ プレビュー：未確認の問題を含みます</p>'}${Q.length?"":'<p class="tag">確認済みの問題がまだありません</p>'}<h1>はじまりの街</h1><div class="pc">${spr(P.char,80)}</div>
+  <p class="pix" style="font-size:1.1rem">🪙 ${P.coins}　❤️ ${P.hp}/100　✨ ${P.sp}　🔥 ${streakNow()}日連続</p>
+  <div class="list"><b>今日のクエスト</b>：5問正解する　${dq>=5?"✅ 達成！":dq+" / 5"}<div class="bar tm"><i style="width:${dq*20}%"></i></div>
+  <small>習得した問題 ${n} / ${Q.length}（${Math.round(n/(Q.length||1)*100)}%）${w?"　復習待ち "+w+"問":""}</small></div><br>
+  <div class="opts"><button class="btn" id="b1">⚔️ 冒険に出る</button><button class="btn sub" id="b2">🏪 道具屋</button><button class="btn sub" id="b3">🛏️ 宿屋</button><button class="btn sub" id="b5">🧑‍🤝‍🧑 仲間と強化</button><button class="btn sub" id="b4">📜 記録の書</button></div></div>`;
+  $("#b1").onclick=pick;$("#b2").onclick=()=>shop();$("#b3").onclick=()=>inn();$("#b4").onclick=()=>book();$("#b5").onclick=()=>party();
+}
+function tiers(){
+  const k=U.id,done=i=>P.prog[k+":"+i],nm=i=>U.names[i]||["敵","👾"];
+  const mast=Math.round(U.ids.filter(i=>P.seen.includes(i)).length/U.ids.length*100);
+  const T=[["Lv1",0,true,""],["Lv2",1,!!done(0),"Lv1の敵を倒すと解放"],["Lv3",2,!!done(1)&&mast>=50,done(1)?"習得率50%以上で解放（いま "+mast+"%）":"Lv2の敵を倒すと解放"],["ボス",3,!!done(2),"Lv3の敵を倒すと解放"]];
+  app.innerHTML=`<div class="center"><h1>${U.m} ${U.name}</h1><p class="pix">習得率 ${mast}%</p><div class="opts">${T.map(([t,i,ok,msg])=>`<button class="btn" data-t="${i}" ${ok?"":"disabled"}>${nm(i)[1]} ${nm(i)[0]}（${t}）${done(i)?" ✅":""}<br><small>${ok?((P.fail[k+":"+i]||0)>=2?"挑戦が続いているので、ヒントの札が1枚ふえるよ":""):msg}</small></button>`).join("")}</div>
+  <p>🎯 練習モード（ダメージ・ごほうびなし）</p><div class="opts" style="grid-template-columns:repeat(3,1fr)">${[1,2,3].map(d=>`<button class="opt" data-p="${d}">Lv${d}</button>`).join("")}</div><br><button class="btn sub" id="bk">もどる</button></div>`;
+  document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>start(+b.dataset.t));
+  document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>practice(+b.dataset.p));
+  $("#bk").onclick=pick;
+}
+function practice(d){
+  const {ch}=cu(),ids=[d,d-1,d+1].flatMap(x=>shuffle(U.ids.filter(i=>byId[i].d===x))).slice(0,5);
+  S={tk:null,fail:0,lv:true,pr:true,max:ch.hp,hp:ch.hp,fifty:9,free:9,gain:0,sp:0,rq:new Set(),combo:0,best:0,score:0,ei:0,en:-1,enemies:[{n:"練習の的",m:"🎯",lv:d,dmg:0,queue:ids,max:ids.length*30,hp:ids.length*30}],ok:0,total:0,missed:new Set()};
+  ask();
+}
+function pick(){
+  app.innerHTML=`<div class="center"><h1>どこへ行く？</h1><div class="opts">${UNITS.map((u,i)=>`<button class="btn" data-i="${i}" ${u.ids.length?"":"disabled"}>${u.m} ${u.name}<br><small>習得 ${P.seen.filter(x=>u.ids.includes(x)).length} / ${u.ids.length}</small></button>`).join("")}<button class="btn sub" id="bk">街に戻る</button></div></div>`;
+  document.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{U=UNITS[+b.dataset.i];U.lv?tiers():start()});$("#bk").onclick=home;
+}
+function shop(m){
+  app.innerHTML=`<div class="center"><h1>道具屋</h1><p class="pix">🪙 ${P.coins}</p><p>${m||"いらっしゃい！"}</p><div class="opts"><button class="opt" data-k="potion">💊 回復薬　30🪙（所持 ${P.potion}）<br><small>戦闘中にHPを40回復する</small></button><button class="opt" data-k="fifty">✂️ 二択の札　20🪙（所持 ${P.fifty}）<br><small>誤答の選択肢を2つ消す（1回の冒険で2回まで）</small></button></div><br><button class="btn sub" id="bk">街に戻る</button></div>`;
+  const cost={potion:30,fifty:20};
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(P.coins<cost[k])return shop("コインが足りないよ。冒険で稼いでおいで。");P.coins-=cost[k];P[k]++;savP();shop("まいどあり！")});
+  $("#bk").onclick=home;
+}
+function inn(m){
+  app.innerHTML=`<div class="center"><h1>宿屋</h1><p class="pix">🪙 ${P.coins}　❤️ ${P.hp}/100</p><p>${m||"ゆっくり休んでいきな。10🪙でHPが全回復するよ。"}</p><div class="opts"><button class="btn" id="st">泊まる（10🪙）</button><button class="btn sub" id="bk">街に戻る</button></div></div>`;
+  $("#st").onclick=()=>{if(P.hp>=100)return inn("もう元気いっぱいだね！");if(P.coins<10)return inn("コインが足りないよ…");P.coins-=10;P.hp=100;savP();inn("ぐっすり眠れた。HPが全回復した！")};
+  $("#bk").onclick=home;
+}
+function book(m){
+  const code=btoa(JSON.stringify({P,w:load()}));
+  app.innerHTML=`<div class="center"><h1>記録の書</h1><p>別の端末で続きをやるときは、下の文字をコピーして、もう一方の端末で貼り付けて読み込もう。</p><textarea id="cd">${code}</textarea><p>${m||""}</p><div class="opts"><button class="btn" id="ld">この文字を読み込む</button><button class="btn sub" id="bk">街に戻る</button></div></div>`;
+  $("#ld").onclick=()=>{try{const d=JSON.parse(atob($("#cd").value.trim()));if(typeof d.P!=="object")throw 0;Object.assign(P,d.P);save(d.w||[]);savP();book("読み込めました！")}catch(e){book("読み込めませんでした。文字をもう一度確認してね。")}};
+  $("#bk").onclick=home;
+}
+
+const CH={hero:{n:"勇者",m:"🦸",hp:100,hs:2,d:"バランス型。ヒント枠は標準。",sk:"3連続正解でHPが回復"},mage:{n:"魔法使い",m:"🧙",hp:80,hs:3,d:"HPは低いがヒントに強い。",sk:"戦闘開始時に二択の札が無料で使える"},warrior:{n:"戦士",m:"🛡️",hp:130,hs:1,d:"HPが高く、ミスを恐れず挑める。ヒント枠は少なめ。",sk:"最初の不正解のダメージが軽くなる"}};
+const UPC={hp:[10,20,30,45,60],guard:[15,25,40,60,80],hint:[20,40],skill:[30,60,100]},SPD={1:3,2:5,3:8};
+const BS={"world-geography":{"pal":{"k":"#1c1c2e","g":"#4c9a5a","l":"#9be39b","d":"#2e6b3c","y":"#f2c94c","r":"#d6453d","w":"#f4f4f4"},"rows":["kk............kk","kgk..kkkkkk..kgk",".kgkkggggggkkgk.",".kggggggggggggk.","kgyrggggggggrygk","kggggggggggggggk","kggllllllllllggk",".kglllkllklllgk.",".kgllllllllllgk.",".kkwkwkwwkwkwkk.","kdkggggggggggkdk","kddkggggggggkddk","kdddkggggggkdddk",".kdddkggggkdddk.","..kkdkkkkkkdkk..","...kkkkkkkkkk..."]},"japan-geography":{"pal":{"k":"#1c1c2e","b":"#8a5a30","d":"#4a2a18","w":"#f4f4f4","y":"#f2c94c","r":"#d6453d"},"rows":["......kkkk......",".....kwwwwk.....",".....krwwrk.....",".....kwyywk.....",".....kyyyyk.....","....kkkyykkk....",".kkbbbbkkbbbbkk.","kbbbbbbbbbbbbbbk","kbdbbbbbbbbbbdbk","kbbdbbbbbbbbdbbk","kbbbdbbbbbbdbbbk",".kbbbbbbbbbbbbk.","..kkbbbbbbbbkk..","....kbbbbbbk....",".....kyyyyk.....",".....kkyykk....."]},"history-ancient":{"pal":{"k":"#1c1c2e","p":"#7a5cc9","l":"#b9a5f0","y":"#f2c94c","w":"#ffffff"},"rows":[".....kkkkkk.....",".....kkkkkk.....","....kkkkkkkk....","...kllllllllk...","..kllllllllllk..","..kllyllllyllk..","..kllyllllyllk..","..kllllllllllk..","..kllkkkkkkllk..",".kpllllllllllpk.",".kppppppppppppk.",".kppppppppppppk.","kpppppkppkpppppk","kppkpppkkpppkppk","kk.kkpkkkkpkk.kk","................"]},"history-medieval":{"pal":{"k":"#1c1c2e","r":"#c0392b","d":"#7a1f1a","g":"#f2c94c","s":"#f4c7a0","y":"#f2c94c"},"rows":["g......gg......g","gg....gggg....gg",".gg..gggggg..gg.","..gkkrrrrrrkkg..","..krrrrrrrrrrk..","..krssssssssrk..","..ksyksssskysk..","..ksskkkkkkssk..",".kkrssrrrrssrkk.","kkrrrrrrrrrrrrkk","krdrgrdrrdrgrdrk","krdrrrdrrdrrrdrk","krrrgrrrrrrgrrrk","kdrrrrrddrrrrrdk","kkdrrrkkkkrrrdkk","..kkkkkkkkkkkk.."]},"history-early-modern":{"pal":{"k":"#1c1c2e","h":"#2a2a3a","s":"#f4c7a0","n":"#2c3e7a","g":"#f2c94c"},"rows":[".......kk.......","......kkkk......","....kkhhhhkk....","...khhhhhhhhk...","...khsssssshk...","...kskssssksk...","...ksskkkkssk...","....kksssskk....","..kknnnnnnnnkk..",".kgnnnnnnnnnngk.",".kgnnnnggnnnngk.",".kgnnnnnnnnnngk.","..knnnnnnnnnnk..","..knnkknnkknnk..","..kkkkkkkkkkkk..","................"]},"history-edo-late":{"pal":{"k":"#1c1c2e","i":"#3a3f55","l":"#6b7390","r":"#ff4d4d","y":"#f2c94c","w":"#ffffff"},"rows":[".....kkkkkk.....","....kiiiiiik....","...kiiilliiik...","...kirriirrik...","...kiiiiiiiik...","...kikkkkkkik...","..kkiiiiiiiikk..",".kllikiiiikillk.","kllkiiiiiiiikllk","kkkkiyyiiyyikkkk",".kkkiyyiiyyikkk.","..kiiiiiiiiiik..","..kiiikkkkiiik..","..kllkiiiikllk..","..kllkkkkkkllk..","..kkkkkkkkkkkk.."]},"history-modern":{"pal":{"k":"#1c1c2e","m":"#5a4a52","o":"#f08a2e","y":"#f2c94c","r":"#d6453d","w":"#b8b8c8"},"rows":["......wwww......",".....wwwwww.....","....oyyyyyyo....","...kooyyyyook...","...kmoooooomk...","..kmmmmoommmmk..","..kmyrmmmmrymk..","..kmmmmmmmmmmk..",".kmmkkkkkkkkmmk.",".kmmkoyooyokmmk.","kmmmmkooookmmmmk","kmmommmmmmmmommk","kmommmmmmmmmmomk","kmmmmmommommmmmk","kkmmmmmmmmmmmmkk","..kkkkkkkkkkkk.."]}};
+Object.assign(BS,{"大洋のクラーケン":{"pal":{"k":"#1c1c2e","b":"#3a6fd0","l":"#7fb2ff","w":"#ffffff"},"rows":["......kkkk......","....kkbbbbkk....","...kbbbbbbbbk...","..kbbbllllbbbk..","..kbbbbbbbbbbk..",".kbbwkbbbbkwbbk.",".kbbbbbbbbbbbbk.",".kbbbbbbbbbbbbk.",".kbbbkkkkkkbbbk.","..kbbbbbbbbbbk..",".kbkbbkbbkbbkbk.","kbbkbbkbbkbbkbbk","kbkkbkkbbkkbkkbk","kbk.kbk..kbk.kbk","kk..kk....kk..kk","................"]},"経緯度ゴーレム":{"pal":{"k":"#1c1c2e","s":"#8a8f9c","d":"#5c6170","l":"#b8bdc9","g":"#f2c94c"},"rows":["................","...kkkkkkkkkk...","..kssssllssssk..","..ksgssssssgsk..","..kssssssssssk..","..kddddssddddk..","kkkssssllsssskkk","kssksssssssskssk","kssksgssssgskssk","ksskggggggggkssk","kddksgssssgskddk","kkkksssssssskkkk","...kssssssssk...","..kssddssddssk..","..kkkk....kkkk..","................"]},"砂漠のスフィンクス":{"pal":{"k":"#1c1c2e","y":"#e3b868","d":"#b8863e","g":"#f2c94c","b":"#3a6fd0","s":"#f0c090"},"rows":["....kkkkkkkk....","...kggggggggk...","..kgbgbggbgbgk..",".kgbgssggssgbgk.",".kgbskssssksbgk.",".kgbssssssssbgk.",".kgbsddddddsbgk.","..kgbssssssbgk..","..kyyyyyyyyyyk..",".kyyyyyyyyyyyyk.","kyyddyyyyyyddyyk","kyyyyyyyyyyyyyyk","kyyyyyyyyyyyyyyk","kddkkyyyyyykkddk","kkk.kkkkkkkk.kkk","................"]},"海原の大蛇":{"pal":{"k":"#1c1c2e","g":"#3aa57a","l":"#9be3c4","y":"#f2c94c","r":"#d6453d"},"rows":["......kkkk......",".....kggggk.....","....kggggggk....","...kgyggggygk...","...kggggggggk...","...kgllrrllgk...","...kgggkkgggk...","...kggggggggk...","..kgllggggllgk..",".kgglllgglllggk.","kgglllgggglllggk","kggkkggggggkkggk","kgk.kggggggk.kgk",".kk..kggggk..kk.","....kkkggkkk....","......kkkk......"]},"山のイノシシ王":{"pal":{"k":"#1c1c2e","b":"#7a4a2a","d":"#4a2a18","w":"#f4f4f4","p":"#d98a8a","r":"#d6453d"},"rows":["................","..kk........kk..",".kbbkkkkkkkkbbk.",".kbbbbbbbbbbbbk.","kbbrbbbbbbbbrbbk","kbbbbbbbbbbbbbbk","kbbbbppppppbbbbk",".kbbbpkppkpbbbk.",".kbwbppppppbwbk.",".kwwbbbbbbbbwwk.","kbbbbbbbbbbbbbbk","kbdbbbbbbbbbbdbk","kbbbbbbbbbbbbbbk",".kbbkkbbbbkkbbk.","kkk.kkk..kkk.kkk","................"]},"季節風の化身":{"pal":{"k":"#1c1c2e","c":"#cfe3f5","l":"#eef7ff","d":"#8fb0d0","y":"#f2c94c"},"rows":["...kkkkkkkkkk...","..kllllccllllk..",".kllccccccccllk.","kllcccddddcccllk","kcyckcccccckcyck","kcccccccccccccck",".kcccddddddccck.","..kcddddddddck..","..kkcccccccckk..","...kcddddddck...","...kkcccccckk...","....kccddcck....","....kkcccckk....",".....kcccck.....",".....kkcckk.....","......kkkk......"]},"原始の巨獣":{"pal":{"k":"#1c1c2e","b":"#7a4a2a","d":"#4a2a18","w":"#f4f4f4","r":"#d6453d"},"rows":["..kkkkkkkkkkkk..",".kbbbbbbbbbbbbk.","kbbbbbbbbbbbbbbk","kbbrbbbbbbbbrbbk","kbbbbbbbbbbbbbbk","kdbbbkbbbbkbbbdk","kdbbbkbbbbkbbbdk","kdbbbkbbbbkbbbdk","kwbbbkbbbbkbbbwk","kwwbbkbbbbkbbwwk","kkwbbkbbbbkbbwkk",".kkbbkbbbbkbbkk.","..kbbkkbbkkbbk..","..kbbbkbbkbbbk..","..kkbbkkkkbbkk..","...kkkkkkkkkk..."]},"古墳の亡霊王":{"pal":{"k":"#1c1c2e","w":"#f4f4f4","g":"#f2c94c","d":"#8a8a9a","r":"#d6453d"},"rows":["..g..g.gg.g..g..","..gggggggggggg..","..kgggrggrgggk..","..kwwwwwwwwwwk..",".kwwwwwwwwwwwwk.",".kwkkwwwwwwkkwk.",".kwkrwwwwwwrkwk.",".kwwwkkkkkkwwwk.","..kwkwkwwkwkwk..","..kkkkkkkkkkkk..","...kddddddddk...","..kdgddddddgdk..",".kddddddddddddk.",".kdddgddddgdddk.",".kddddddddddddk.",".kkkkkkkkkkkkkk."]},"平城京の鬼":{"pal":{"k":"#1c1c2e","r":"#c0392b","d":"#7a1f1a","w":"#f4f4f4","y":"#f2c94c","b":"#3a6fd0"},"rows":["..w..........w..","..wwkkkkkkkkww..","..kkrrrrrrrrkk..",".krrrrrrrrrrrrk.",".kryrrrrrrrryrk.",".krrrrrrrrrrrrk.",".krwkrwkkwrkwrk.","..krrkkkkkkrrk..",".krrrrrrrrrrrrk.","krrrrrrrrrrrrrrk","krdrrrrrrrrrrdrk","kkyyyyyyyyyyyykk",".kyyyyyyyyyyyyk.",".krrkrrrrrrkrrk.",".kkkkkkkkkkkkkk.","................"]},"平家の落ち武者":{"pal":{"k":"#1c1c2e","a":"#4a4f6a","d":"#2a2f45","s":"#d9d0c0","r":"#c0392b"},"rows":["....kkkkkkkk....","...kaaaaaaaak...","..kaaaddddaaak..","..kdssssssssdk..","..ksrssssssrsk..","..ksskkkkkkssk..","..kkaaaaaaaakk..",".kaaaaaaaaaaaak.","kaaraaaaaaaaraak","kaarraaaaaarraak","kaaraaaaaaaaraak","kdaaaaaaaaaaaadk",".kddaaaaaaaaddk.","..kaakaaaakaak..","..kkkkkkkkkkkk..","................"]},"蒙古の大軍":{"pal":{"k":"#1c1c2e","h":"#3a3a4a","f":"#8a6a4a","s":"#f4c7a0","r":"#c0392b","g":"#f2c94c","b":"#7a4a2a"},"rows":[".......kk.......","......khhk......",".....khhhhk.....","....khhhhhhk....","...kffffffffk...","...kfssssssfk...","...kskssssksk...","...ksskkkkssk...","..kkrrrrrrrrkk..",".kfrrrrrrrrrrfk.","kffrrgrrrrgrrffk","kfffrrrrrrrrfffk","kkkkrrrrrrrrkkkk","...krrrrrrrrk...","...kbkbbbbkbk...","...kkkkkkkkkk..."]},"室町の怨霊将軍":{"pal":{"k":"#1c1c2e","p":"#5a63c4","l":"#9aa5ff","g":"#f2c94c","y":"#f2c94c"},"rows":["g......gg......g","gg....gggg....gg",".gg..gggggg..gg.","..gkkppppppkkg..","..kppppppppppk..","..kpyppppppypk..","..kppppppppppk..","..kpkkkkkkkkpk..",".kkppllppllppkk.","kppppppppppppppk","kpplpppppppplppk","kppppllppllppppk",".kppppppppppppk.",".kpkpkppppkpkpk.","..kk.kk..kk.kk..","................"]},"戦国の鉄砲鬼":{"pal":{"k":"#1c1c2e","h":"#3a3a4a","s":"#f4c7a0","a":"#6b3a2a","r":"#c0392b","w":"#9aa0b0"},"rows":["......kkkk......","....kkhhhhkk....","..kkhhhhhhhhkk..",".khhhhhhhhhhhhk.","kkkkkkkkkkkkkkkk","..kssssssssssk..","..ksksskkssksk..","..kssrrssrrssk..","..kkaaaaaaaakk..",".kaaaaaaaaaaaak.","kwaaaraaaaraaawk","kwaaaaaaaaaaaawk","kwaaaaaaaaaaaawk",".kwaakaaaakaawk.",".kaakkkkkkkkaak.","..kkkk....kkkk.."]},"江戸城の番人":{"pal":{"k":"#1c1c2e","n":"#2a2f45","r":"#d6453d","s":"#f4c7a0","g":"#f2c94c"},"rows":["................","....kkkkkkkk....","...knnnnnnnnk...","..knnnnnnnnnnk..","..krrrrrrrrrrk..","..kssssssssssk..","..ksrssssssrsk..","..knnnnnnnnnnk..",".kknnnnnnnnnnkk.","knnnnnnnnnnnnnnk","knnknnnnnnnnknnk","knnkgnnnnnngknnk",".kkknnnnnnnnkkk.","..knnknnnnknnk..","..knnknnnnknnk..","..kkkkkkkkkkkk.."]},"町人文化の絵師霊":{"pal":{"k":"#1c1c2e","w":"#e8f0ff","b":"#d6453d","y":"#f2c94c","g":"#6aa86a","c":"#7fd4e8"},"rows":["....bbbbbbbb....","...bbbbbbbbbb...","..kkbbbbbbbbkk..","..kwwwwwwwwwwk..",".kwwwwwwwwwwwwk.",".kwkwwkwwkwwkwk.",".kwwwwwwwwwwwwk.",".kwwkkwwwwkkwwk.","..kwwwwwwwwwwk..",".kwwwwwwwwwwwwk.","kwwyywwwwwwyywwk","kwwwcwwwwwwcwwwk","kwwwwwwwwwwwwwwk",".kwkwwkwwkwwkwk.","..k.kk.kk.kk.k..","................"]},"財政の妖怪":{"pal":{"k":"#1c1c2e","g":"#6a8f4a","l":"#a6cc86","y":"#f2c94c","r":"#d6453d","w":"#ffffff"},"rows":["....kkkkkkkk....",".....kggggk.....","....kkkkkkkk....","...kggggggggk...","..kgggllllgggk..",".kgrkggggggkrgk.",".kggggggggggggk.",".kgkkkkkkkkkkgk.",".kgkwkwkkwkwkgk.",".kggggggggggggk.","kggggyyyyyyggggk","kggggyggggyggggk","kggggyyyyyyggggk","kggggggggggggggk",".kggggggggggggk.","..kkkkkkkkkkkk.."]},"黒船の巨像":{"pal":{"k":"#1c1c2e","i":"#2a2f3a","l":"#5a6070","w":"#b8b8c8","r":"#c0392b","y":"#f2c94c"},"rows":[".....wwwwww.....","....wwwwwwww....","....kiiiiiik....","....kiiiiiik....","....kiirriik....","..kkkiiiiiikkk..",".kiiiiiiiiiiiik.",".kiilllllllliik.","kiiyiiyiiyiiyiik","kirrrrrrrrrrrrik","kiiiiiiiiiiiiiik","kiiiyiiiiiiyiiik",".kiiiiiiiiiiiik.","..kkkkkkkkkkkk..",".kwwkwwkkwwkwwk.","kkkkkkkkkkkkkkkk"]},"幕末の剣鬼":{"pal":{"k":"#1c1c2e","g":"#8a8f9c","d":"#4a4f5a","l":"#c8ccd8","w":"#f4f4f4","r":"#d6453d","y":"#f2c94c"},"rows":["..kk........kk..",".kggkkkkkkkkggk.",".kggggggggggggk.","kggrggggggggrggk","kggggggggggggggk","kgggllllllllgggk",".kgglkllllklggk.",".kggkwkwwkwkggk.","..kkggggggggkk..",".kdddggggggdddk.","wkdddggggggdddkw","wkdgggddddgggdkw","wkddggggggggddkw","ykkdddggggdddkky","..kdgkggggkgdk..","..kkkkkkkkkkkk.."]},"文明開化の鬼":{"pal":{"k":"#1c1c2e","h":"#2a2a3a","r":"#c0392b","w":"#f4f4f4","y":"#f2c94c","n":"#2c3e7a","g":"#f2c94c"},"rows":["...kkkkkkkkkk...","...khhhhhhhhk...","...khhhhhhhhk...","..kkkkkkkkkkkk..",".kwrrrrrrrrrrwk.",".krrrrrrrrrrrrk.",".kryrrrrrrrryrk.",".krrkkkkkkkkrrk.","..kkwwwwwwwwkk..",".knnnwwwwwwnnnk.","knnnnwwwwwwnnnnk","knnnnwgwwgwnnnnk","knnnnnnnnnnnnnnk",".knnnnnnnnnnnnk.",".knnkknnnnkknnk.",".kkk.kkkkkk.kkk."]},"戦争の影":{"pal":{"k":"#1c1c2e","s":"#2a2540","d":"#14102a","r":"#ff4d4d"},"rows":["....kkkkkkkk....","...kssssssssk...","..kssssssssssk..","..ksrssssssrsk..","..ksrssssssrsk..","..kssssssssssk..","..kssddssddssk..","..ksddddddddsk..",".kssssssssssssk.","kssssssddssssssk","ksssddddddddsssk","kssdssssssssdssk","kssssssddssssssk",".kssksssssskssk.",".ksk.kskksk.ksk.","kk..kk....kk..kk"]},"民主化の亡霊":{"pal":{"k":"#1c1c2e","p":"#f2a0c0","l":"#ffd6e6","y":"#f2c94c"},"rows":["....pppyyppp....","....kpyyyypk....","...kllllllllk...","..kllllllllllk..","..kllkllllkllk..","..kllkllllkllk..","..kllllllllllk..","..kllllllllllk..",".kpllllllllllpk.",".kppppppppppppk.",".kppppppppppppk.","kpppppkppkpppppk","kppkpppkkpppkppk","kk.kkpkkkkpkk.kk","................","................"]},"復習の亡霊":{"pal":{"k":"#1c1c2e","w":"#f4f4ff","l":"#d0d8f0"},"rows":["....kkkkkkkk....","...kwwwwwwwwk...","..kwwwwwwwwwwk..",".kwwwwwwwwwwwwk.",".kwkkwwwwwwkkwk.",".kwkkwwwwwwkkwk.",".kwwwwwwwwwwwwk.",".kwwwkkkkkkwwwk.",".kwwwkkkkkkwwwk.",".kwwwwwwwwwwwwk.","kwwwwwwwwwwwwwwk","kwwwwwwwwwwwwwwk","kwwwwwwwwwwwwwwk","kwkwwkwwwwkwwkwk","kk.kkk.kk.kkk.kk","................"]},"練習の的":{"pal":{"k":"#1c1c2e","r":"#d6453d","w":"#f4f4f4"},"rows":[".....kkkkkk.....","...kkwwwwwwkk...","..kwwwrrrrwwwk..",".kwwrrrrrrrrwwk.",".kwrrrwwwwrrrwk.","kwwrrwwwwwwrrwwk","kwrrwwwrrwwwrrwk","kwrrwwrrrrwwrrwk","kwrrwwrrrrwwrrwk","kwrrwwwrrwwwrrwk","kwwrrwwwwwwrrwwk",".kwrrrwwwwrrrwk.",".kwwrrrrrrrrwwk.","..kwwwrrrrwwwk..","...kkwwwwwwkk...",".....kkkkkk....."]}});
+Object.assign(BS,{"原始の巨獣":{"pal":{"k":"#1c1c2e","b":"#8a5a30","d":"#5a3a1e","l":"#b07a48","w":"#f4f4f4"},"rows":["....kkkkkkkk....","...kbbbbbbbbk...","..kbbllbbllbbk..","kkkbbbbbbbbbbkkk","kddbkbbbbbbkbddk","kddbbbbbbbbbbddk","kddbbkbbbbkbbddk","kddbbkbbbbkbbddk","kkdbbkbbbbkbbdkk",".kwbbkbbbbkbbwk.","kwwkbkbbbbkbkwwk","kwkkbkbbbbkbkkwk","wwk.bkbbbbkb.kww","w..kbkbbbbkbk..w","..kbbkbbbbkbbk..","..kkkkkkkkkkkk.."]},"戦争の影":{"pal":{"k":"#1c1c2e","d":"#14102a","m":"#6a5aa8","s":"#2a2250","r":"#ff5a3c","w":"#f4f4f4","y":"#f2c94c"},"rows":["...kkkkkkkkkk...","..kmmmmmmmmmmk..",".kmmmmmmmmmmmmk.",".kkkkkkkkkkkkkk.",".ksssssddsssssk.",".ksrrssssssrrsk.",".kssssssssssssk.",".kswkwkwwkwkwsk.","..kkmmmmmmmmkk..",".kmmmmmyymmmmmk.","kmmmmkkkkkkmmmmk","kmmmkkwkkwkkmmmk","kmmmkkkkkkkkmmmk",".kmmmkkkkkkmmmk.",".kmkmmkmmkmmkmk.",".kk.kk.kk.kk.kk."]},"砂漠のスフィンクス":{"pal":{"k":"#1c1c2e","g":"#f2c94c","b":"#3a6fd0","s":"#e8b078","y":"#e3b868","d":"#b8863e","r":"#d6453d"},"rows":["....kkkkkkkk....","...kgbgrrgbgk...","..kgbgbggbgbgk..",".kgbgbggggbgbgk.",".kgbssssssssbgk.",".kgbskssssksbgk.",".kgbssssssssbgk.",".kgbsskkkkssbgk.","..kbbbbbbbbbbk..","..kgyyyyyyyygk..",".kyyyyyyyyyyyyk.","kyydyyyyyyyydyyk","kyyyyyyyyyyyyyyk","kyyyyyyyyyyyyyyk","kyyykyykkyykyyyk","kkkkkkkkkkkkkkkk"]},"蒙古の大軍":{"pal":{"k":"#1c1c2e","h":"#8a6a4a","t":"#5a4630","s":"#f0c090","a":"#4a4f6a","y":"#f2c94c"},"rows":["....kkkkkkkk....","...khhhhhhhhk...","..khhhhhhhhhhk..",".kthhhhhhhhhhtk.",".kttkkkkkkkkttk.",".ktsssssssssstk.",".ktsksskksskstk.",".ktssttttttsstk.","..kssssssssssk..","..kkaaaaaaaakk..",".kaaaaaaaaaaaak.","kaaayyaaaayyaaak","kaaaaaaaaaaaaaak",".kaaakaaaakaaak.","..kkkkkkkkkkkk..","................"]}});
+function bspr(id,px){const b=BS[id],key="b:"+id;if(!SC[key]){let r="";b.rows.forEach((row,y)=>{let x=0;while(x<16){const c=row[x];if(c==="."){x++;continue}let n=1;while(x+n<16&&row[x+n]===c)n++;r+='<rect x="'+x+'" y="'+y+'" width="'+n+'" height="1" fill="'+b.pal[c]+'"/>';x+=n}});SC[key]=r}
+  return '<svg viewBox="0 0 16 16" width="'+px+'" height="'+px+'" shape-rendering="crispEdges" aria-hidden="true">'+SC[key]+'</svg>'}
+const SPR={"hero":["................","......kkkk......",".....kccccck....","....kcccccccck.w","....kcssssck...w","....kskssksk...w","....kssssssk...w",".....kksskk....w","...kkrrrrrrkk..w","..kskaaaaaaksk.g","..kskaaggaaksk..","...kkaaaaaakk...","....kbbkkbbk....","....kbbk.kbbk...","...kkkkk..kkkkk.","................"],"mage":[".......kk.......",".gg...kcck......",".gg..kccccck....",".b.kkcccccckk...",".b..kssssssk....",".b..kskssksk....",".b..kwsssswk....",".b..kwwwwwwk....",".b.kaaaaaaaak...",".b.ksaaaaaaaask.",".b.kkaaggggaakk.",".b.kaaaaaaaak...",".b.kaaaaaaaak...",".b.kaaaaaaaak...",".b.kkkkkkkkkk...","................"],"warrior":["......rr........",".....kwwwwk.....","....kwwwwwwk....","....kwwddwwk....","....kwsssswk....","....kwksskwk...w",".....kwsswk....w","...kkwwwwwwkk..w","bbkwwaaaaaawwk.w","bgkskaaggaaksk.g","bgkskaaaaaaksk..","bb.kkaaaaaakk...","....kbbkkbbk....","....kbbk.kbbk...","...kkkkk..kkkkk.","................"]},PAL={"hero":{"k":"#1c1c2e","s":"#f4c7a0","c":"#8b4a2b","a":"#3f6fd8","b":"#4a3a2a","r":"#d6453d","g":"#f2c94c","w":"#e9eef5"},"mage":{"k":"#1c1c2e","s":"#f4c7a0","c":"#7a4bc8","a":"#4b2e91","b":"#8a5a2b","g":"#f2c94c","w":"#f4f4f4"},"warrior":{"k":"#1c1c2e","s":"#f4c7a0","w":"#aeb7c4","d":"#2f3a4a","a":"#5c6b82","b":"#9b3b2f","r":"#d6453d","g":"#f2c94c"}},SC={};
+function spr(k,px){if(!SC[k]){let r="";SPR[k].forEach((row,y)=>{let x=0;while(x<16){const c=row[x];if(c==="."){x++;continue}let n=1;while(x+n<16&&row[x+n]===c)n++;r+='<rect x="'+x+'" y="'+y+'" width="'+n+'" height="1" fill="'+PAL[k][c]+'"/>';x+=n}});SC[k]=r}
+  return '<svg viewBox="0 0 16 16" width="'+px+'" height="'+px+'" shape-rendering="crispEdges" role="img" aria-label="'+CH[k].n+'">'+SC[k]+'</svg>'}
+const cu=()=>({ch:CH[P.char],up:Object.assign({hp:0,guard:0,hint:0,skill:0},P.up[P.char])});
+function addSP(n){const t=fmt(new Date());if(P.spd!==t){P.spd=t;P.spt=0}const g=Math.max(0,Math.min(n,100-P.spt));P.spt+=g;P.sp+=g;if(S)S.sp=(S.sp||0)+g;savP();return g}
+function spReward(q){
+  if(S.rq.has(q.id))return 0;
+  const L=P.log[q.id]||{n:0,t:0},f=L.n===0||Date.now()-L.t>7*DAY?1:L.n<3?.5:0;
+  const raw=Math.round(SPD[q.d||1]*f*(load().includes(q.id)?1.5:1));
+  P.log[q.id]={n:L.n+1,t:Date.now()};return addSP(raw)}
+function dmgOf(e){
+  if(S.pr)return 0;if(!S.lv)return 20;
+  const {up}=cu();let d=Math.max(1,e.dmg-(e.lv>=3?2:e.lv===2?1:0)*up.guard);
+  if(P.char==="warrior"&&!S.fw){S.fw=true;d=Math.max(1,Math.ceil(d*(.5-.1*up.skill)))}
+  return d}
+function enter(){S.en=S.ei;if(!S.lv)return;const {ch,up}=cu();S.hp=S.max;S.fifty=ch.hs+up.hint;S.free=(P.char==="mage"?1+Math.floor(up.skill/2):0)+(S.fail>=2?1:0);if(S.fail>=2)S.fifty++;if(S.pr){S.free=9;S.fifty=9}S.fw=false}
+function mkLv(){
+  const used=new Set(),by=d=>shuffle(U.ids.filter(i=>byId[i].d===d));
+  const take=(d,n)=>{const o=[];for(const dd of [d,d-1,d+1,d-2,d+2]){if(dd<1||dd>3)continue;for(const i of by(dd)){if(o.length>=n)break;if(!used.has(i)){used.add(i);o.push(i)}}}return o};
+  const plan=[[[3,1,0],10,"Lv1"],[[1,3,1],15,""],[[0,2,3],25,""],[[0,4,3],25,""]];
+  return plan.map(([mix,dmg],i)=>{used.clear();const ids=shuffle([1,2,3].flatMap((d,k)=>take(d,mix[k]))),nm=U.names[i]||["敵","👾"];
+    return{n:nm[0],m:nm[1],boss:i===3,lv:[1,2,3,3][i],dmg,queue:ids,max:ids.length*30,hp:ids.length*30}})}
+function start(tier){
+  const {ch,up}=cu(),lv=U.lv;
+  const enemies=lv?[mkLv()[tier]]:U.stage.map(s=>{const ids=shuffle(s.ids).slice(0,s.boss?5:4);return{...s,queue:ids,max:ids.length*30,hp:ids.length*30}});
+  const wr=load().filter(i=>byId[i]&&U.ids.includes(i)).slice(0,3);
+  if(wr.length)enemies.unshift({n:"復習の亡霊",m:"👻",lv:lv?1:undefined,dmg:10,ids:wr,queue:[...wr],max:wr.length*30,hp:wr.length*30});
+  const max=lv?ch.hp+10*up.hp:100;
+  S={tk:lv?U.id+":"+tier:null,fail:lv?(P.fail[U.id+":"+tier]||0):0,lv,max,hp:lv?max:P.hp,fifty:2,free:0,gain:0,sp:0,rq:new Set(),combo:0,best:0,score:0,ei:0,en:-1,enemies,ok:0,total:0,missed:new Set()};
+  ask();
+}
+function party(m){
+  const {ch,up}=cu();
+  const UP=[["hp","❤️ HP","1段階ごとに最大HP+10"],["guard","🛡️ ガード","Lv2以上の敵から受けるダメージを軽減"],["hint","✂️ ヒント枠","戦闘中に使える二択の札が+1"],["skill","✨ 固有スキル",ch.sk]];
+  app.innerHTML=`<div class="center"><h1>仲間と強化</h1><p class="pix">✨ ${P.sp} SP</p>
+  <div class="opts" style="grid-template-columns:repeat(3,1fr)">${Object.entries(CH).map(([k,c])=>`<button class="opt ${k===P.char?"ok":""}" data-c="${k}">${spr(k,56)}<br>${c.n}<br><small>HP ${c.hp}</small></button>`).join("")}</div>
+  <p>${spr(P.char,72)}<br>${ch.n}：${ch.d}<br>最大HP ${ch.hp+10*up.hp}</p><p>${m||""}</p>
+  <div class="opts">${UP.map(([k,n,d])=>{const l=up[k],c=UPC[k];return`<button class="opt" data-u="${k}" ${l>=c.length?"disabled":""}>${n}　Lv${l}/${c.length}<br><small>${d}　${l>=c.length?"最大":"次："+c[l]+"SP"}</small></button>`}).join("")}</div><br><button class="btn sub" id="bk">街に戻る</button></div>`;
+  document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{P.char=b.dataset.c;savP();party()});
+  document.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{const k=b.dataset.u,l=up[k];if(P.sp<UPC[k][l])return party("SPが足りません。冒険で貯めよう！");P.sp-=UPC[k][l];P.up[P.char]=Object.assign({},up,{[k]:l+1});savP();party("強化しました！")});
+  $("#bk").onclick=home;
+}
+function ask(){
+  const e=S.enemies[S.ei];
+  if(e.hp<=0||!e.queue.length){S.ei++;if(S.ei>=S.enemies.length)return result(true);return ask()}
+  if(S.en!==S.ei)enter();const q=byId[e.queue.shift()],order=shuffle(q.c.map((t,i)=>i));
+  S.cur={q,order,t:TIME,done:false};
+  app.innerHTML=`
+  <div class="hud pix"><div>${spr(P.char,22)} HP <span id="hpn">${S.hp}</span><div class="bar hp"><i id="hpb" style="width:${S.hp/S.max*100}%"></i></div></div>
+  <div>${e.n}${e.lv?" Lv"+e.lv:""}${e.boss?"（ボス）":""}<div class="bar en"><i id="eb" style="width:${e.hp/e.max*100}%"></i></div></div></div>
+  <div class="stage"><span class="pc" id="pc">${spr(P.char,96)}</span><span class="mon" id="mon">${BS[e.boss?U.id:e.n]?bspr(e.boss?U.id:e.n,e.boss?112:96):e.m}</span><span class="dmg" id="dmg"></span></div>
+  <div class="combo pix center" id="cb">${S.combo>1?S.combo+" コンボ！":""}</div>
+  <div class="bar tm"><i id="tb" style="width:100%"></i></div>
+  <div class="q">${q.q}</div>
+  <div class="opts">${order.map((o,k)=>`<button class="opt" data-k="${k}">${q.c[o]}</button>`).join("")}</div>
+  <div id="fb"></div>${itemBar()}`;
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(+b.dataset.k));bindItems();
+  clearInterval(timer);
+  timer=setInterval(()=>{S.cur.t-=.1;$("#tb").style.width=Math.max(S.cur.t/TIME*100,0)+"%";if(S.cur.t<=0)answer(-1)},100);
+}
+function answer(k){
+  const c=S.cur;if(c.done)return;c.done=true;clearInterval(timer);touchDay();
+  const e=S.enemies[S.ei],right=k>=0&&c.order[k]===c.q.a,btns=[...document.querySelectorAll(".opt")];
+  btns.forEach((b,i)=>{b.disabled=true;if(c.order[i]===c.q.a)b.classList.add("ok");else if(i===k)b.classList.add("ng")});
+  S.total++;let wrong=load(),g=0,sp=0;S.dq=false;
+  if(right){
+    S.ok++;S.combo++;S.best=Math.max(S.best,S.combo);if(!S.pr){g=reward(c.q.id);sp=spReward(c.q)}if(S.lv&&P.char==="hero"&&S.combo%3===0){S.hp=Math.min(S.max,S.hp+5+2*cu().up.skill);$("#hpn").textContent=S.hp;$("#hpb").style.width=S.hp/S.max*100+"%"}
+    const d=30+Math.min(S.combo-1,3)*5+(c.t>TIME-5?5:0);
+    e.hp-=d;S.score+=d*10;if(!S.pr)save(wrong.filter(i=>i!==c.q.id));
+    $("#mon").classList.add("hit");$("#pc").classList.add("atk");$("#dmg").textContent="-"+d;
+    $("#eb").style.width=Math.max(e.hp/e.max*100,0)+"%";
+  }else{
+    S.combo=0;S.hp=Math.max(S.hp-dmgOf(e),0);S.rq.add(c.q.id);S.missed.add(c.q.id);e.queue.push(c.q.id);
+    if(!S.pr&&!wrong.includes(c.q.id))save([...wrong,c.q.id]);
+    $("#mon").classList.add("shake");$("#pc").classList.add("hurt");
+  }
+  const dead=S.hp<=0,last=right&&e.hp<=0;if(last&&!S.pr)sp+=addSP(e.boss?30:[0,5,10,15][e.lv||1]);
+  $("#fb").innerHTML=`<div class="fb"><b>${right?"正解！":k<0?"時間切れ…":"ざんねん！"}</b>${right?"":"（正解："+c.q.c[c.q.a]+"）"}<br>${c.q.e}${right?`<br><b>🪙 +${g}${sp?`　✨SP +${sp}`:""}</b>`:"<br>この問題はあとでもう一度出るよ。"}${S.dq?"<br><b>今日のクエスト達成！</b>":""}</div>
+  <p class="center"><button class="btn" id="nx">${dead?"結果を見る":last&&S.ei===S.enemies.length-1?"魔王を倒した！":last?"敵を倒した！次へ":"次へ"}</button></p>`;
+  $("#nx").focus();$("#nx").onclick=()=>dead?result(false):ask();
+}
+function result(win){
+  clearInterval(timer);if(win&&!S.pr){const k=S.tk,first=!S.lv||!k||!P.prog[k],b=first?30:10;P.coins+=b;S.gain+=b;if(S.lv&&k){P.prog[k]=1;delete P.fail[k]}}if(!win&&S.lv&&S.tk&&!S.pr)P.fail[S.tk]=(P.fail[S.tk]||0)+1;if(!S.lv)P.hp=win?S.hp:30;savP();
+  const acc=S.total?Math.round(S.ok/S.total*100):0,miss=[...S.missed].map(i=>byId[i]);
+  app.innerHTML=`<div class="center"><h1>${S.pr?"練習おわり！":win?"世界に知識が戻った！":"力尽きた…"}</h1>
+  <div class="mon" style="font-size:80px">${win?"🏆":"💤"}</div>
+  <p class="pix" style="font-size:1.2rem">正答率 ${acc}%（${S.ok}/${S.total}問）<br>最大コンボ ${S.best}　獲得コイン 🪙${S.gain}　✨SP ${S.sp||0}</p>
+  ${miss.length?`<p>${S.pr?"もう一度見ておきたい問題":"間違えた問題（次回、亡霊として登場）"}</p><ul class="list">${miss.map(m=>`<li>${m.q}<br><small>→ ${m.c[m.a]}</small></li>`).join("")}</ul>`:"<p>ノーミスクリア！すばらしい！</p>"}
+  <br>${S.lv?'<button class="btn" id="re2">挑戦の画面へ</button> ':""}<button class="btn sub" id="re">街に戻る</button></div>`;
+  $("#re").onclick=home;if(S.lv)$("#re2").onclick=tiers;
+}
+loadData().then(home).catch(()=>{app.innerHTML=`<div class="center"><h1>読み込めませんでした</h1><p>問題データ（data/フォルダ）を読み込めません。<br>ファイルを直接開かず、Webサーバー経由で開いてください。</p></div>`});
+</script>
+</body>
+</html>
