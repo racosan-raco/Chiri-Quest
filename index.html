@@ -90,12 +90,12 @@ function bindItems(){
 function home(){
   clearInterval(timer);
   const dq=Math.min(dqNow(),5),n=P.seen.filter(i=>byId[i]).length,w=load().length;
-  app.innerHTML=`<div class="center"><p class="tag">中学1年 社会</p>${ONLY_REVIEWED?"":'<p class="tag">⚠️ プレビュー：未確認の問題を含みます</p>'}${Q.length?"":'<p class="tag">確認済みの問題がまだありません</p>'}<h1>はじまりの街</h1><div class="pc">${spr(P.char,80)}</div>
+  app.innerHTML=`<div class="center"><p class="tag">中学1年 社会</p>${ONLY_REVIEWED?"":'<p class="tag">⚠️ プレビュー：未確認の問題を含みます</p>'}${Q.length?"":'<p class="tag">確認済みの問題がまだありません</p>'}<h1>はじまりの街</h1><div class="pc">${spr(P.char,80)}</div>${NOTE?`<p class="tag">${NOTE}</p>`:""}
   <p class="pix" style="font-size:1.1rem">🪙 ${P.coins}　❤️ ${P.hp}/100　✨ ${P.sp}　🔥 ${streakNow()}日連続</p>
   <div class="list"><b>今日のクエスト</b>：5問正解する　${dq>=5?"✅ 達成！":dq+" / 5"}<div class="bar tm"><i style="width:${dq*20}%"></i></div>
   <small>習得した問題 ${n} / ${Q.length}（${Math.round(n/(Q.length||1)*100)}%）${w?"　復習待ち "+w+"問":""}</small></div><br>
-  <div class="opts"><button class="btn" id="b1">⚔️ 冒険に出る</button><button class="btn sub" id="b2">🏪 道具屋</button><button class="btn sub" id="b3">🛏️ 宿屋</button><button class="btn sub" id="b5">🧑‍🤝‍🧑 仲間と強化</button><button class="btn sub" id="b4">📜 記録の書</button></div></div>`;
-  $("#b1").onclick=pick;$("#b2").onclick=()=>shop();$("#b3").onclick=()=>inn();$("#b4").onclick=()=>book();$("#b5").onclick=()=>party();
+  <div class="opts">${slot()?`<button class="btn" id="b6">▶ つづきから（${slot().u.name}）</button>`:""}<button class="btn" id="b1">⚔️ 冒険に出る</button><button class="btn sub" id="b2">🏪 道具屋</button><button class="btn sub" id="b3">🛏️ 宿屋</button><button class="btn sub" id="b5">🧑‍🤝‍🧑 仲間と強化</button><button class="btn sub" id="b4">📜 記録の書</button></div></div>`;
+  $("#b1").onclick=pick;if($("#b6"))$("#b6").onclick=resume;$("#b2").onclick=()=>shop();$("#b3").onclick=()=>inn();$("#b4").onclick=()=>book();$("#b5").onclick=()=>party();
 }
 function tiers(){
   const k=U.id,done=i=>P.prog[k+":"+i],nm=i=>U.names[i]||["敵","👾"];
@@ -112,9 +112,19 @@ function practice(d){
   S={tk:null,fail:0,lv:true,pr:true,max:ch.hp,hp:ch.hp,fifty:9,free:9,gain:0,sp:0,rq:new Set(),combo:0,best:0,score:0,ei:0,en:-1,enemies:[{n:"練習の的",m:"🎯",lv:d,dmg:0,queue:ids,max:ids.length*30,hp:ids.length*30}],ok:0,total:0,missed:new Set()};
   ask();
 }
+const RK="rpg:g1:social:resume";let NOTE="";
+function slot(){try{const d=JSON.parse(localStorage.getItem(RK));if(!d||!d.S)return null;const u=UNITS.find(x=>x.id===d.uid);if(!u)return null;return d.S.enemies.every(e=>e.queue.every(i=>byId[i]))?{...d,u}:null}catch(e){return null}}
+function putSlot(){const s={...S};delete s.cur;s.rq=[...S.rq];s.missed=[...S.missed];try{localStorage.setItem(RK,JSON.stringify({uid:U.id,t:Date.now(),S:s}))}catch(e){}}
+function dropSlot(){try{localStorage.removeItem(RK)}catch(e){}}
+function resume(){const d=slot();if(!d)return;U=d.u;S={...d.S,rq:new Set(d.S.rq),missed:new Set(d.S.missed)};ask()}
+function resumeAsk(){
+  const d=slot(),e=d.S.enemies[d.S.ei]||{};
+  app.innerHTML=`<div class="center"><h1>${U.m} ${U.name}</h1><p>中断したゲームがあります。<br><small>${e.n||""}との戦いの途中（${d.S.ok}問正解）</small></p><div class="opts"><button class="btn" id="rs">▶ つづきから</button><button class="btn sub" id="rn">最初から</button><button class="btn sub" id="bk">もどる</button></div></div>`;
+  $("#rs").onclick=resume;$("#rn").onclick=()=>{dropSlot();U.lv?tiers():start()};$("#bk").onclick=pick;
+}
 function pick(){
-  app.innerHTML=`<div class="center"><h1>どこへ行く？</h1><div class="opts">${UNITS.map((u,i)=>`<button class="btn" data-i="${i}" ${u.ids.length?"":"disabled"}>${u.m} ${u.name}<br><small>習得 ${P.seen.filter(x=>u.ids.includes(x)).length} / ${u.ids.length}</small></button>`).join("")}<button class="btn sub" id="bk">街に戻る</button></div></div>`;
-  document.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{U=UNITS[+b.dataset.i];U.lv?tiers():start()});$("#bk").onclick=home;
+  app.innerHTML=`<div class="center"><h1>どこへ行く？</h1>${UNITS.some(u=>!u.ids.length)?'<p><small>グレーの単元は、確認済みの問題がまだないため選べません。<br>（管理者の方へ：確認前の問題で試すときは、URLの末尾に ?preview=1 を付けてください）</small></p>':""}<div class="opts">${UNITS.map((u,i)=>`<button class="btn" data-i="${i}" ${u.ids.length?"":"disabled"}>${u.m} ${u.name}<br><small>${u.ids.length?`習得 ${P.seen.filter(x=>u.ids.includes(x)).length} / ${u.ids.length}`:"確認済みの問題がまだありません"}</small></button>`).join("")}<button class="btn sub" id="bk">街に戻る</button></div></div>`;
+  document.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{U=UNITS[+b.dataset.i];const d=slot();d&&d.uid===U.id?resumeAsk():(U.lv?tiers():start())});$("#bk").onclick=home;
 }
 function shop(m){
   app.innerHTML=`<div class="center"><h1>道具屋</h1><p class="pix">🪙 ${P.coins}</p><p>${m||"いらっしゃい！"}</p><div class="opts"><button class="opt" data-k="potion">💊 回復薬　30🪙（所持 ${P.potion}）<br><small>戦闘中にHPを40回復する</small></button><button class="opt" data-k="fifty">✂️ 二択の札　20🪙（所持 ${P.fifty}）<br><small>誤答の選択肢を2つ消す（1回の冒険で2回まで）</small></button></div><br><button class="btn sub" id="bk">街に戻る</button></div>`;
@@ -219,11 +229,11 @@ function answer(k){
   }
   const dead=S.hp<=0,last=right&&e.hp<=0;if(last&&!S.pr)sp+=addSP(e.boss?30:[0,5,10,15][e.lv||1]);
   $("#fb").innerHTML=`<div class="fb"><b>${right?"正解！":k<0?"時間切れ…":"ざんねん！"}</b>${right?"":"（正解："+c.q.c[c.q.a]+"）"}<br>${c.q.e}${right?`<br><b>🪙 +${g}${sp?`　✨SP +${sp}`:""}</b>`:"<br>この問題はあとでもう一度出るよ。"}${S.dq?"<br><b>今日のクエスト達成！</b>":""}</div>
-  <p class="center"><button class="btn" id="nx">${dead?"結果を見る":last&&S.ei===S.enemies.length-1?"魔王を倒した！":last?"敵を倒した！次へ":"次へ"}</button></p>`;
-  $("#nx").focus();$("#nx").onclick=()=>dead?result(false):ask();
+  <p class="center"><button class="btn" id="nx">${dead?"結果を見る":last&&S.ei===S.enemies.length-1?"魔王を倒した！":last?"敵を倒した！次へ":"次へ"}</button> ${dead?"":'<button class="btn sub" id="sp">中断する</button>'}</p>`;
+  $("#nx").focus();$("#nx").onclick=()=>dead?result(false):ask();if($("#sp"))$("#sp").onclick=()=>{putSlot();NOTE="中断しました。「つづきから」で再開できます。";home();NOTE=""};
 }
 function result(win){
-  clearInterval(timer);if(win&&!S.pr){const k=S.tk,first=!S.lv||!k||!P.prog[k],b=first?30:10;P.coins+=b;S.gain+=b;if(S.lv&&k){P.prog[k]=1;delete P.fail[k]}}if(!win&&S.lv&&S.tk&&!S.pr)P.fail[S.tk]=(P.fail[S.tk]||0)+1;if(!S.lv)P.hp=win?S.hp:30;savP();
+  clearInterval(timer);{const d0=slot();if(d0&&d0.uid===U.id&&d0.S.tk===S.tk&&!!d0.S.pr===!!S.pr)dropSlot()}if(win&&!S.pr){const k=S.tk,first=!S.lv||!k||!P.prog[k],b=first?30:10;P.coins+=b;S.gain+=b;if(S.lv&&k){P.prog[k]=1;delete P.fail[k]}}if(!win&&S.lv&&S.tk&&!S.pr)P.fail[S.tk]=(P.fail[S.tk]||0)+1;if(!S.lv)P.hp=win?S.hp:30;savP();
   const acc=S.total?Math.round(S.ok/S.total*100):0,miss=[...S.missed].map(i=>byId[i]);
   app.innerHTML=`<div class="center"><h1>${S.pr?"練習おわり！":win?"世界に知識が戻った！":"力尽きた…"}</h1>
   <div class="mon" style="font-size:80px">${win?"🏆":"💤"}</div>
