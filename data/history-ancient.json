@@ -1,0 +1,401 @@
+[
+ {
+  "id": "h-01",
+  "grade": 1,
+  "subject": "social",
+  "unit": "history-ancient",
+  "type": "choice4",
+  "difficulty": 1,
+  "question": "最も古い段階の人類を何という？",
+  "choices": [
+   "原人",
+   "猿人",
+   "旧人",
+   "新人"
+  ],
+  "answer": 1,
+  "explanation": "人類は、猿人→原人→旧人→新人の順に現れました。",
+  "source": "ai-generated",
+  "reviewed": false
+ },
+ {
+  "id": "h-02",
+  "grade": 1,
+  "subject": "social",
+  "unit": "history-ancient",
+  "type": "choice4",
+  "difficulty": 1,
+  "question": "縄文時代の人々の食料の得かたとして正しいものは？",
+  "choices": [
+   "稲作が中心",
+   "狩り・漁・採集",
+   "牧畜が中心",
+   "商業が中心"
+  ],
+  "answer": 1,
+  "explanation": "縄文時代は、狩りや漁、木の実などの採集で暮らしていました。",
+  "source": "ai-generated",
+  "reviewed": false
+ },
+ {
+  "id": "h-03",
+  "grade": 1,
+  "subject": "social",
+  "unit": "history-ancient",
+  "type": "choice4",
+  "difficulty": 1,
+  "question": "縄文時代の人々が住んだ住居はどれ？",
+  "choices": [
+   "竪穴住居",
+   "寝殿造",
+   "書院造",
+   "長屋"
+  ],
+  "answer": 0,
+  "explanation": "地面を掘り下げて屋根をかけた竪穴住居に住んでいました。",
+  "source": "ai-generated",
+  "reviewed": false
+ },
+ {
+  "id": "h-04",
+  "grade": 1,
+  "subject": "social",
+  "unit": "history-ancient",
+  "type": "choice4",
+  "difficulty": 1,
+  "question": "当時のごみ捨て場の跡で、暮らしがわかる遺跡はどれ？",
+  "choices": [
+   "古墳",
+   "貝塚",
+   "環濠",
+   "城跡"
+  ],
+  "answer": 1,
+  "explanation": "貝塚からは、貝殻や動物の骨、土器などが見つかります。",
+  "source": "ai-generated",
+  "reviewed": false
+ },
+ {
+  "id": "h-05",
+  "grade": 1,
+  "subject": "social",
+  "unit": "history-ancient",
+  "type": "choice4",
+  "difficulty": 1,
+  "question": "弥生時代に大陸から伝わり、暮らしを大きく変えた農業はどれ？",
+  "choices": [
+   "遊牧",
+   "焼畑農業",
+   "稲作",
+   "養蚕"
+  ],
+  "answer": 2,
+  "explanation": "稲作が広まり、人々は定住し、むらやくにが生まれました。",
+  "source": "ai-generated",
+  "reviewed": false
+ },
+ {
+  "id": "h-06",
+  "grade": 1,
+  "subject": "social",
+  "unit": "history-ancient",
+  "type": "choice4",
+  "difficulty": 1,
+  "question": "弥生時代に、稲の穂をつみ取るために使われた石器は？",
+  "choices": [
+   "石包丁",
+   "打製石斧",
+   "銅鏡",
+   "銅鐸"
+  ],
+  "answer": 0,
+  "explanation": "稲穂の収穫には、石包丁が使われました。",
+  "source": "ai-generated",
+  "reviewed": false
+ },
+ {
+  "id": "h-07",
+  "grade": 1,
+  "subject": "social",
+  "unit": "history-ancient",
+  "type": "choice4",
+  "difficulty": 1,
+  "question": "「魏志」倭人伝に登場する、邪馬台国の女王は？",
+  "choices": [
+   "推古天皇",
+   "持統天皇",
+   "卑弥呼",
+   "聖徳太子"
+  ],
+  "answer": 2,
+  "explanation": "邪馬台国の女王卑弥呼は、中国の魏に使いを送りました。",
+  "source": "ai-generated",
+  "reviewed": false
+ },
+ {
+  "id": "h-08",
+  "grade": 1,
+  "subject": "social",
+  "unit": "history-ancient",
+  "type": "choice4",
+  "difficulty": 1,
+  "question": "大王や豪族の墓として造られた、前方後円墳などを何という？",
+  "choices": [
+   "古墳",
+   "貝塚",
+   "環濠",
+   "土偶"
+  ],
+  "answer": 0,
+  "explanation": "古墳は3世紀後半ごろから、各地で造られました。",
+  "source": "ai-generated",
+  "reviewed": false
+ },
+ {
+  "id": "h-09",
+  "grade": 1,
+  "subject": "social",
+  "unit": "history-ancient",
+  "type": "choice4",
+  "difficulty": 1,
+  "question": "大和政権（ヤマト王権）の王は、のちに何と呼ばれた？",
+  "choices": [
+   "将軍",
+   "執権",
+   "関白",
+   "大王"
+  ],
+  "answer": 3,
+  "explanation": "大和政権の王は大王とよばれ、のちに天皇とよばれるようになりました。",
+  "source": "ai-generated",
+  "reviewed": false
+ },
+ {
+  "id": "h-10",
+  "grade": 1,
+  "subject": "social",
+  "unit": "history-ancient",
+  "type": "choice4",
+  "difficulty": 1,
+  "question": "593年に推古天皇の摂政となった人物は？",
+  "choices": [
+   "聖徳太子",
+   "中大兄皇子",
+   "蘇我馬子",
+   "中臣鎌足"
+  ],
+  "answer": 0,
+  "explanation": "聖徳太子（厩戸皇子）は、天皇中心の国づくりを進めました。",
+  "source": "ai-generated",
+  "reviewed": false
+ },
+ {
+  "id": "h-11",
+  "grade": 1,
+  "subject": "social",
+  "unit": "history-ancient",
+  "type": "choice4",
+  "difficulty": 1,
+  "question": "役人の位を、家柄ではなく才能や功績で与えるため、聖徳太子が定めた制度は？",
+  "choices": [
+   "班田収授法",
+   "冠位十二階",
+   "墾田永年私財法",
+   "租調庸"
+  ],
+  "answer": 1,
+  "explanation": "603年の冠位十二階は、能力のある人を役人に取り立てる制度です。",
+  "source": "ai-generated",
+  "reviewed": false
+ },
+ {
+  "id": "h-12",
+  "grade": 1,
+  "subject": "social",
+  "unit": "history-ancient",
+  "type": "choice4",
+  "difficulty": 1,
+  "question": "607年、聖徳太子の命で隋に派遣された人物は？",
+  "choices": [
+   "小野妹子",
+   "阿倍仲麻呂",
+   "鑑真",
+   "最澄"
+  ],
+  "answer": 0,
+  "explanation": "小野妹子が遣隋使として隋にわたりました。",
+  "source": "ai-generated",
+  "reviewed": false
+ },
+ {
+  "id": "h-13",
+  "grade": 1,
+  "subject": "social",
+  "unit": "history-ancient",
+  "type": "choice4",
+  "difficulty": 1,
+  "question": "645年、中大兄皇子と中臣鎌足らが蘇我氏をたおして始めた改革は？",
+  "choices": [
+   "壬申の乱",
+   "応仁の乱",
+   "大化の改新",
+   "承久の乱"
+  ],
+  "answer": 2,
+  "explanation": "大化の改新では、公地公民の方針が示されました。",
+  "source": "ai-generated",
+  "reviewed": false
+ },
+ {
+  "id": "h-14",
+  "grade": 1,
+  "subject": "social",
+  "unit": "history-ancient",
+  "type": "choice4",
+  "difficulty": 1,
+  "question": "710年、唐の長安にならって造られた都はどれ？",
+  "choices": [
+   "平安京",
+   "平城京",
+   "藤原京",
+   "難波宮"
+  ],
+  "answer": 1,
+  "explanation": "710年に、奈良に平城京が造られました。",
+  "source": "ai-generated",
+  "reviewed": false
+ },
+ {
+  "id": "h-15",
+  "grade": 1,
+  "subject": "social",
+  "unit": "history-ancient",
+  "type": "choice4",
+  "difficulty": 1,
+  "question": "794年、桓武天皇が都を移した場所はどこ？",
+  "choices": [
+   "平城京",
+   "平安京",
+   "鎌倉",
+   "江戸"
+  ],
+  "answer": 1,
+  "explanation": "桓武天皇は、現在の京都に平安京を造りました。",
+  "source": "ai-generated",
+  "reviewed": false
+ },
+ {
+  "id": "h-16",
+  "grade": 1,
+  "subject": "social",
+  "unit": "history-ancient",
+  "type": "choice4",
+  "difficulty": 1,
+  "question": "律令国家で、6歳以上の人に口分田を与えた制度は？",
+  "choices": [
+   "班田収授法",
+   "墾田永年私財法",
+   "冠位十二階",
+   "楽市楽座"
+  ],
+  "answer": 0,
+  "explanation": "班田収授法では、死ぬと口分田は国に返されました。",
+  "source": "ai-generated",
+  "reviewed": false
+ },
+ {
+  "id": "h-17",
+  "grade": 1,
+  "subject": "social",
+  "unit": "history-ancient",
+  "type": "choice4",
+  "difficulty": 1,
+  "question": "仏教の力で国を守ろうと、東大寺に大仏を造らせた天皇は？",
+  "choices": [
+   "聖武天皇",
+   "桓武天皇",
+   "天智天皇",
+   "推古天皇"
+  ],
+  "answer": 0,
+  "explanation": "聖武天皇は国分寺を各地に建て、都に東大寺の大仏を造らせました。",
+  "source": "ai-generated",
+  "reviewed": false
+ },
+ {
+  "id": "h-18",
+  "grade": 1,
+  "subject": "social",
+  "unit": "history-ancient",
+  "type": "choice4",
+  "difficulty": 1,
+  "question": "894年、菅原道真の進言で停止された使節はどれ？",
+  "choices": [
+   "遣唐使",
+   "遣隋使",
+   "朝鮮通信使",
+   "遣欧使節"
+  ],
+  "answer": 0,
+  "explanation": "唐がおとろえ、航海も危険だったため、遣唐使は停止されました。",
+  "source": "ai-generated",
+  "reviewed": false
+ },
+ {
+  "id": "h-19",
+  "grade": 1,
+  "subject": "social",
+  "unit": "history-ancient",
+  "type": "choice4",
+  "difficulty": 1,
+  "question": "平安時代、娘を天皇のきさきにして力をふるった藤原氏の政治は？",
+  "choices": [
+   "摂関政治",
+   "院政",
+   "幕府政治",
+   "武家政治"
+  ],
+  "answer": 0,
+  "explanation": "藤原氏は、摂政や関白の地位を独占しました。",
+  "source": "ai-generated",
+  "reviewed": false
+ },
+ {
+  "id": "h-20",
+  "grade": 1,
+  "subject": "social",
+  "unit": "history-ancient",
+  "type": "choice4",
+  "difficulty": 1,
+  "question": "平安時代に栄えた、日本の風土に合った文化はどれ？",
+  "choices": [
+   "天平文化",
+   "国風文化",
+   "飛鳥文化",
+   "北山文化"
+  ],
+  "answer": 1,
+  "explanation": "かな文字が生まれ、国風文化が栄えました。",
+  "source": "ai-generated",
+  "reviewed": false
+ },
+ {
+  "id": "h-21",
+  "grade": 1,
+  "subject": "social",
+  "unit": "history-ancient",
+  "type": "choice4",
+  "difficulty": 1,
+  "question": "「源氏物語」を書いた人物は？",
+  "choices": [
+   "清少納言",
+   "紀貫之",
+   "和泉式部",
+   "紫式部"
+  ],
+  "answer": 3,
+  "explanation": "紫式部は、「源氏物語」の作者です。清少納言は「枕草子」の作者です。",
+  "source": "ai-generated",
+  "reviewed": false
+ }
+]
