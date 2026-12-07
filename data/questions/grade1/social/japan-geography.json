@@ -16,7 +16,7 @@
   "answer": 1,
   "explanation": "日本の面積は約38万km²です。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "j-02",
@@ -35,7 +35,7 @@
   "answer": 0,
   "explanation": "北端は北方領土の択捉島です。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "j-03",
@@ -54,7 +54,7 @@
   "answer": 1,
   "explanation": "南端は東京都の沖ノ鳥島です。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "j-04",
@@ -73,7 +73,7 @@
   "answer": 3,
   "explanation": "西端は沖縄県の与那国島です。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "j-05",
@@ -92,7 +92,7 @@
   "answer": 1,
   "explanation": "領海は12海里までで、その上空は領空です。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "j-06",
@@ -111,7 +111,7 @@
   "answer": 2,
   "explanation": "200海里以内の水産資源や鉱産資源は、沿岸国が管理できます。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "j-07",
@@ -130,7 +130,7 @@
   "answer": 2,
   "explanation": "日本は山がちで、平地は国土の約3割ほどです。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "j-08",
@@ -149,7 +149,7 @@
   "answer": 0,
   "explanation": "中部地方にそびえる3つの山脈を日本アルプスといいます。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "j-09",
@@ -168,7 +168,7 @@
   "answer": 1,
   "explanation": "信濃川は長野県から新潟県へ流れる日本一長い川です。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "j-10",
@@ -187,7 +187,7 @@
   "answer": 0,
   "explanation": "琵琶湖は滋賀県にある日本最大の湖です。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "j-11",
@@ -206,7 +206,7 @@
   "answer": 2,
   "explanation": "富士山（3776m）が日本最高峰です。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "j-12",
@@ -225,7 +225,7 @@
   "answer": 1,
   "explanation": "関東平野は日本最大の平野で、首都圏が広がります。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "j-13",
@@ -244,7 +244,7 @@
   "answer": 0,
   "explanation": "冬の北西季節風が、日本海で水蒸気を含み、雪を降らせます。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "j-14",
@@ -263,7 +263,7 @@
   "answer": 0,
   "explanation": "東京・大阪・名古屋を中心とする都市圏に人口が集まっています。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "j-15",
@@ -282,7 +282,7 @@
   "answer": 2,
   "explanation": "1都1道2府43県で、合計47あります。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "j-16",
@@ -301,7 +301,7 @@
   "answer": 1,
   "explanation": "北海道は、日本の面積の約5分の1を占めます。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "j-17",
@@ -320,7 +320,7 @@
   "answer": 2,
   "explanation": "香川県が最小です。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "j-18",
@@ -339,7 +339,7 @@
   "answer": 0,
   "explanation": "日本では少子高齢化が進んでいます。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "j-19",
@@ -358,7 +358,7 @@
   "answer": 1,
   "explanation": "山間部や離島などで過疎が問題になっています。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "j-20",
@@ -377,6 +377,6 @@
   "answer": 2,
   "explanation": "日本海流（黒潮）は暖流で、太平洋側を北上します。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  }
 ]

@@ -16,7 +16,7 @@
   "answer": 1,
   "explanation": "人類は、猿人→原人→旧人→新人の順に現れました。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "h-02",
@@ -35,7 +35,7 @@
   "answer": 1,
   "explanation": "縄文時代は、狩りや漁、木の実などの採集で暮らしていました。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "h-03",
@@ -54,7 +54,7 @@
   "answer": 0,
   "explanation": "地面を掘り下げて屋根をかけた竪穴住居に住んでいました。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "h-04",
@@ -73,7 +73,7 @@
   "answer": 1,
   "explanation": "貝塚からは、貝殻や動物の骨、土器などが見つかります。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "h-05",
@@ -92,7 +92,7 @@
   "answer": 2,
   "explanation": "稲作が広まり、人々は定住し、むらやくにが生まれました。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "h-06",
@@ -111,7 +111,7 @@
   "answer": 0,
   "explanation": "稲穂の収穫には、石包丁が使われました。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "h-07",
@@ -130,7 +130,7 @@
   "answer": 2,
   "explanation": "邪馬台国の女王卑弥呼は、中国の魏に使いを送りました。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "h-08",
@@ -149,7 +149,7 @@
   "answer": 0,
   "explanation": "古墳は3世紀後半ごろから、各地で造られました。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "h-09",
@@ -168,7 +168,7 @@
   "answer": 3,
   "explanation": "大和政権の王は大王とよばれ、のちに天皇とよばれるようになりました。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "h-10",
@@ -187,7 +187,7 @@
   "answer": 0,
   "explanation": "聖徳太子（厩戸皇子）は、天皇中心の国づくりを進めました。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "h-11",
@@ -206,7 +206,7 @@
   "answer": 1,
   "explanation": "603年の冠位十二階は、能力のある人を役人に取り立てる制度です。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "h-12",
@@ -225,7 +225,7 @@
   "answer": 0,
   "explanation": "小野妹子が遣隋使として隋にわたりました。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "h-13",
@@ -244,7 +244,7 @@
   "answer": 2,
   "explanation": "大化の改新では、公地公民の方針が示されました。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "h-14",
@@ -263,7 +263,7 @@
   "answer": 1,
   "explanation": "710年に、奈良に平城京が造られました。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "h-15",
@@ -282,7 +282,7 @@
   "answer": 1,
   "explanation": "桓武天皇は、現在の京都に平安京を造りました。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "h-16",
@@ -301,7 +301,7 @@
   "answer": 0,
   "explanation": "班田収授法では、死ぬと口分田は国に返されました。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "h-17",
@@ -320,7 +320,7 @@
   "answer": 0,
   "explanation": "聖武天皇は国分寺を各地に建て、都に東大寺の大仏を造らせました。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "h-18",
@@ -339,7 +339,7 @@
   "answer": 0,
   "explanation": "唐がおとろえ、航海も危険だったため、遣唐使は停止されました。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "h-19",
@@ -358,7 +358,7 @@
   "answer": 0,
   "explanation": "藤原氏は、摂政や関白の地位を独占しました。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "h-20",
@@ -377,7 +377,7 @@
   "answer": 1,
   "explanation": "かな文字が生まれ、国風文化が栄えました。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "h-21",
@@ -396,6 +396,6 @@
   "answer": 3,
   "explanation": "紫式部は、「源氏物語」の作者です。清少納言は「枕草子」の作者です。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  }
 ]

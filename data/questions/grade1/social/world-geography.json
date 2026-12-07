@@ -16,7 +16,7 @@
   "answer": 1,
   "explanation": "ユーラシア大陸は世界最大で、アジアとヨーロッパを含みます。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "g1-02",
@@ -35,7 +35,7 @@
   "answer": 2,
   "explanation": "太平洋は地球の表面積の約3分の1を占めます。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "g1-03",
@@ -54,7 +54,7 @@
   "answer": 1,
   "explanation": "赤道はアフリカ大陸や南アメリカ大陸などを通ります。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "g1-04",
@@ -73,7 +73,7 @@
   "answer": 2,
   "explanation": "緯度は赤道から北・南へそれぞれ90度ずつ表します。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "g1-05",
@@ -92,7 +92,7 @@
   "answer": 1,
   "explanation": "経線は北極と南極を結ぶ線です。東西に引かれた線は緯線です。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "g1-06",
@@ -111,7 +111,7 @@
   "answer": 2,
   "explanation": "本初子午線は、ロンドンの旧グリニッジ天文台を通ります。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "g1-07",
@@ -130,7 +130,7 @@
   "answer": 3,
   "explanation": "ロシア連邦は、ヨーロッパからアジアにまたがる世界最大の国です。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "g1-08",
@@ -149,7 +149,7 @@
   "answer": 0,
   "explanation": "サハラ砂漠は北アフリカに広がる世界最大の砂漠です。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "g1-09",
@@ -168,7 +168,7 @@
   "answer": 2,
   "explanation": "ヒマラヤ山脈はユーラシア大陸の南部、アジアにあります。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "g1-10",
@@ -187,7 +187,7 @@
   "answer": 1,
   "explanation": "海に面していない国は内陸国です。モンゴルやスイスなどが当てはまります。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "g1-11",
@@ -206,7 +206,7 @@
   "answer": 0,
   "explanation": "アフリカには、経線・緯線に沿った直線の国境が多く見られます。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "g1-12",
@@ -225,7 +225,7 @@
   "answer": 2,
   "explanation": "オーストラリア大陸は六大陸の中で最小です。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "g1-13",
@@ -244,7 +244,7 @@
   "answer": 2,
   "explanation": "日本は赤道より北、本初子午線より東にあります。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "g1-14",
@@ -263,7 +263,7 @@
   "answer": 2,
   "explanation": "三大洋は太平洋・大西洋・インド洋です。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "g1-15",
@@ -282,7 +282,7 @@
   "answer": 0,
   "explanation": "南極大陸は厚い氷におおわれ、定住する人はいません。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "g1-16",
@@ -301,7 +301,7 @@
   "answer": 2,
   "explanation": "地球の表面は、約7割が海、約3割が陸です。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "g1-17",
@@ -320,7 +320,7 @@
   "answer": 2,
   "explanation": "六つの州は、アジア・ヨーロッパ・アフリカ・北アメリカ・南アメリカ・オセアニアです。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "g1-18",
@@ -339,7 +339,7 @@
   "answer": 1,
   "explanation": "太平洋の南西部に広がる地域がオセアニア州です。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "g1-19",
@@ -358,7 +358,7 @@
   "answer": 1,
   "explanation": "ロシアを南北に走るウラル山脈が、両州の境とされます。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "g1-20",
@@ -377,7 +377,7 @@
   "answer": 2,
   "explanation": "アルプス山脈は、スイスやフランス、イタリアなどにまたがります。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "g1-21",
@@ -396,7 +396,7 @@
   "answer": 3,
   "explanation": "アンデス山脈は世界最長級の山脈です。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "g1-22",
@@ -415,7 +415,7 @@
   "answer": 0,
   "explanation": "アマゾン川は南アメリカ大陸を東へ流れ、大西洋に注ぎます。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "g1-23",
@@ -434,7 +434,7 @@
   "answer": 1,
   "explanation": "ロッキー山脈は北アメリカ大陸の西部にあります。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "g1-24",
@@ -453,7 +453,7 @@
   "answer": 1,
   "explanation": "緯度0度の線が赤道で、地球を北半球と南半球に分けます。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "g1-25",
@@ -472,7 +472,7 @@
   "answer": 2,
   "explanation": "本初子午線は、東経と西経の基準となる線です。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "g1-26",
@@ -491,7 +491,7 @@
   "answer": 0,
   "explanation": "赤道より北が北半球、南が南半球です。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "g1-27",
@@ -510,7 +510,7 @@
   "answer": 1,
   "explanation": "東側は東経、西側は西経です。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "g1-28",
@@ -529,7 +529,7 @@
   "answer": 1,
   "explanation": "北極点が北緯90度、南極点が南緯90度です。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "g1-29",
@@ -548,7 +548,7 @@
   "answer": 1,
   "explanation": "東経180度と西経180度は同じ線になります。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "g1-30",
@@ -567,7 +567,7 @@
   "answer": 2,
   "explanation": "赤道での1周は約4万kmです。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "g1-31",
@@ -586,7 +586,7 @@
   "answer": 1,
   "explanation": "地球儀は地球の縮小模型なので、形や面積、距離、方位をほぼ正しく表せます。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "g1-32",
@@ -605,7 +605,7 @@
   "answer": 2,
   "explanation": "日付変更線は、おおむね180度の経線に沿って引かれています。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "g1-33",
@@ -624,7 +624,7 @@
   "answer": 0,
   "explanation": "明石市は東経135度の経線上にあり、日本標準時の基準です。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "g1-34",
@@ -643,7 +643,7 @@
   "answer": 1,
   "explanation": "バチカン市国は、イタリアの首都ローマの中にある小さな国です。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "g1-35",
@@ -662,7 +662,7 @@
   "answer": 2,
   "explanation": "ブラジルは、南アメリカ大陸の約半分の面積を占めます。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "g1-36",
@@ -681,7 +681,7 @@
   "answer": 2,
   "explanation": "日本は周囲を海に囲まれた島国です。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "g1-37",
@@ -700,7 +700,7 @@
   "answer": 3,
   "explanation": "モンゴルは海に面していない内陸国です。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "g1-38",
@@ -719,7 +719,7 @@
   "answer": 1,
   "explanation": "環太平洋造山帯は、地震や火山が多い地域です。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "g1-39",
@@ -738,7 +738,7 @@
   "answer": 1,
   "explanation": "ユーラシア大陸を東西に連なる造山帯です。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "g1-40",
@@ -757,7 +757,7 @@
   "answer": 0,
   "explanation": "グリーンランドは世界最大の島で、北アメリカ州に属します。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "g1-41",
@@ -776,7 +776,7 @@
   "answer": 2,
   "explanation": "フランスの首都はパリです。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "g1-42",
@@ -795,7 +795,7 @@
   "answer": 0,
   "explanation": "エジプトは、ナイル川の流域で古代文明が栄えた国です。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "g1-43",
@@ -814,7 +814,7 @@
   "answer": 2,
   "explanation": "アメリカ合衆国の首都はワシントンD.C.です。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "g1-44",
@@ -833,7 +833,7 @@
   "answer": 2,
   "explanation": "日本は東経135度が基準で、ロンドンより約9時間進んでいます。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "g1-45",
@@ -852,7 +852,7 @@
   "answer": 0,
   "explanation": "地球は24時間で360度回るので、15度ごとに1時間の時差です。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "g1-46",
@@ -871,7 +871,7 @@
   "answer": 0,
   "explanation": "ロンドンは東京より9時間遅れているので、12月31日の午後3時です。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "g1-47",
@@ -890,7 +890,7 @@
   "answer": 1,
   "explanation": "正距方位図法は、中心からの距離と方位が正しい図法です。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "g1-48",
@@ -909,7 +909,7 @@
   "answer": 0,
   "explanation": "メルカトル図法は、高緯度ほど面積が拡大して見えます。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "g1-49",
@@ -928,7 +928,7 @@
   "answer": 1,
   "explanation": "アフリカ大陸は、ユーラシア大陸に次ぐ2番目の大きさです。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "g1-50",
@@ -947,7 +947,7 @@
   "answer": 1,
   "explanation": "広さの順は、太平洋、大西洋、インド洋です。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "g1-51",
@@ -966,7 +966,7 @@
   "answer": 0,
   "explanation": "ニュージーランドは、オセアニア州の島国です。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "g1-52",
@@ -985,7 +985,7 @@
   "answer": 2,
   "explanation": "ウラル山脈の東がアジア州、西がヨーロッパ州で、国土が両方にまたがります。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  },
  {
   "id": "g1-53",
@@ -1004,6 +1004,6 @@
   "answer": 0,
   "explanation": "オーストラリアは、赤道より南に位置します。",
   "source": "ai-generated",
-  "reviewed": false
+  "reviewed": true
  }
 ]
